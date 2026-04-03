@@ -3,9 +3,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./select-options.module.css";
 import {
   ANALYSIS_STORAGE_KEY,
+  SELECTED_OPTIONS_STORAGE_KEY,
   STEP_1_STORAGE_KEY,
   type ArtworkAnalysis,
   type DetectedValue,
@@ -43,12 +45,14 @@ function toCustomPluralLabel(label: string) {
 }
 
 export default function SelectOptionsPage() {
+  const router = useRouter();
   const [selectedOptionIds, setSelectedOptionIds] = useState<string[]>([]);
   const [detectedValues, setDetectedValues] = useState<DetectedValue[]>(defaultDetectedValues);
   const [artwork, setArtwork] = useState<ArtworkData | null>(null);
   const [isAddingCustom, setIsAddingCustom] = useState(false);
   const [customValue, setCustomValue] = useState("");
   const selectedValues = detectedValues.filter((value) => selectedOptionIds.includes(value.id));
+  const selectedNonTextValues = selectedValues.filter((value) => value.category !== "text");
   const previewValues = selectedValues.filter((value) => value.previewEnabled);
   const hasCustomValue = customValue.trim().length > 0;
 
@@ -121,6 +125,19 @@ export default function SelectOptionsPage() {
 
     setDetectedValues((previous) => [...previous, newValue]);
     closeAddCustom();
+  };
+
+  const goToPersonalizationSetup = () => {
+    if (selectedNonTextValues.length === 0) {
+      return;
+    }
+
+    const payload = JSON.stringify({
+      selectedOptionIds,
+    });
+    sessionStorage.setItem(SELECTED_OPTIONS_STORAGE_KEY, payload);
+    localStorage.setItem(SELECTED_OPTIONS_STORAGE_KEY, payload);
+    router.push("/step-1-upload-artwork/select-options/setup-personalization");
   };
 
   return (
@@ -258,7 +275,12 @@ export default function SelectOptionsPage() {
               <Link href="/step-1-upload-artwork" className={styles.backAction}>
                 Back
               </Link>
-              <button type="button" className={styles.nextAction}>
+              <button
+                type="button"
+                className={styles.nextAction}
+                onClick={goToPersonalizationSetup}
+                disabled={selectedNonTextValues.length === 0}
+              >
                 Next
               </button>
             </div>

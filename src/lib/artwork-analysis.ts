@@ -1,5 +1,7 @@
 export const STEP_1_STORAGE_KEY = "campaign-upload-artwork";
 export const ANALYSIS_STORAGE_KEY = "campaign-artwork-analysis";
+export const SELECTED_OPTIONS_STORAGE_KEY = "campaign-selected-options";
+export const PERSONALIZATION_LIMITS_STORAGE_KEY = "campaign-personalization-limits";
 
 export type DetectedCategory = "person" | "animal" | "object" | "text";
 

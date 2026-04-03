@@ -396,6 +396,11 @@
   font-weight: 700;
 }
 
+.nextAction:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .rightPanel {
   position: relative;
   overflow: hidden;
