@@ -1,0 +1,629 @@
+.backdrop {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #2d2d2d;
+}
+
+.modal {
+  width: min(100%, 648px);
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e7ecef;
+  box-shadow: 0 28px 52px rgba(9, 24, 36, 0.28);
+}
+
+.header {
+  min-height: 76px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  color: #36414a;
+  font-size: 23px;
+  line-height: 28px;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+
+.sparkleWrap {
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: flex-start;
+  position: relative;
+  top: -8px;
+  color: #5b8bff;
+}
+
+.sparkleLarge {
+  width: 30px;
+  height: 30px;
+}
+
+.sparkleSmall {
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+  margin-top: 12px;
+}
+
+.closeButton {
+  border: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: transparent;
+  color: #58646f;
+  display: grid;
+  place-items: center;
+  margin-top: -2px;
+  margin-right: -8px;
+}
+
+.closeButton:hover {
+  background: #f2f5f8;
+}
+
+.closeIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.body {
+  padding: 0 24px;
+}
+
+.description {
+  margin: 0;
+  color: #47525c;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.illustration {
+  margin-top: 16px;
+  width: 100%;
+  height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(132deg, #7ec6f1 8%, #7ca7ec 52%, #8381e8 100%);
+}
+
+.fadeOrb {
+  position: absolute;
+  left: 42px;
+  top: -38px;
+  width: 142px;
+  height: 142px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+  filter: blur(34px);
+}
+
+.artCard {
+  position: absolute;
+  left: 24px;
+  top: 46px;
+  width: 126px;
+  height: 166px;
+  border-radius: 8px;
+  border: 2px dashed #7badef;
+  background: rgba(239, 248, 255, 0.5);
+}
+
+.artCardInner {
+  margin: -8px 0 0 -8px;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  background: #f8fbff;
+  border: 2px solid #6f88e8;
+  box-shadow: 0 10px 24px rgba(5, 49, 86, 0.18);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #8f3224;
+  gap: 4px;
+  padding: 12px 8px;
+  transform: rotate(-6deg);
+}
+
+.artCardInner span {
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.artCardInner strong {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.arrow {
+  position: absolute;
+  left: 162px;
+  top: 125px;
+  width: 56px;
+  height: 32px;
+}
+
+.arrowStem {
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 46px;
+  height: 10px;
+  border-bottom: 3px solid #eaf5ff;
+  border-radius: 0 0 40px 40px;
+  border-left: 3px solid #eaf5ff;
+}
+
+.arrowHead {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 12px solid #eaf5ff;
+}
+
+.monitor {
+  position: absolute;
+  left: 178px;
+  top: 42px;
+  width: 404px;
+  height: 258px;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 16px 24px rgba(10, 28, 42, 0.12);
+}
+
+.monitorTop {
+  height: 22px;
+  border-radius: 12px 12px 0 0;
+  background: #f0f2f3;
+  position: relative;
+}
+
+.monitorTop::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 7px;
+  width: 28px;
+  height: 8px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, #d6dbde 58%, transparent 60%) 0 0 / 8px 8px no-repeat,
+    radial-gradient(circle, #d6dbde 58%, transparent 60%) 10px 0 / 8px 8px no-repeat,
+    radial-gradient(circle, #d6dbde 58%, transparent 60%) 20px 0 / 8px 8px no-repeat;
+}
+
+.monitorBody {
+  height: calc(100% - 22px);
+  background: #000;
+  display: grid;
+  grid-template-columns: 72% 28%;
+  grid-template-rows: 77% 23%;
+}
+
+.monitorViewport {
+  grid-column: 1;
+  grid-row: 1;
+  background: #fff;
+  padding: 7px 8px 6px;
+  overflow: hidden;
+}
+
+.monitorRightFill {
+  grid-column: 2;
+  grid-row: 1;
+  background: #000;
+}
+
+.monitorBottomFill {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  background: #000;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #9ca4aa;
+  font-size: 5px;
+  line-height: 1;
+}
+
+.breadcrumb strong {
+  color: #535d66;
+  font-weight: 600;
+}
+
+.productContent {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 57% 43%;
+  gap: 7px;
+}
+
+.gallery {
+  display: grid;
+  gap: 4px;
+}
+
+.galleryMain {
+  min-height: 130px;
+  border: 1px solid #eceef1;
+  background: #f5f5f5;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+}
+
+.shirtArt {
+  width: 76px;
+  height: 92px;
+  border-radius: 44px 44px 20px 20px;
+  background: linear-gradient(180deg, #fafafa 0%, #ececec 100%);
+  border: 1px solid #d6d9dd;
+  color: #913426;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  padding: 27px 8px 0;
+}
+
+.galleryThumbs {
+  display: flex;
+  gap: 4px;
+}
+
+.galleryThumbs span {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #d8dfe6;
+  border-radius: 2px;
+  background: #f3f4f6;
+}
+
+.thumbActive {
+  border-color: #9da8b2 !important;
+  background: #ffffff !important;
+}
+
+.details {
+  padding-top: 1px;
+}
+
+.rating {
+  margin: 0;
+  color: #727c86;
+  font-size: 5.5px;
+  line-height: 1.1;
+}
+
+.productTitle {
+  margin: 4px 0 0;
+  color: #101a21;
+  font-size: 10px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.priceLine {
+  margin: 6px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #7f8790;
+  font-size: 5.5px;
+  line-height: 1;
+}
+
+.priceLine strong {
+  color: #131d24;
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.priceLine span {
+  text-decoration: line-through;
+}
+
+.priceLine em {
+  border-radius: 999px;
+  background: #165933;
+  color: #fff;
+  font-size: 5px;
+  font-style: normal;
+  font-weight: 700;
+  padding: 2px 4px;
+}
+
+.optionBlock {
+  margin-top: 7px;
+}
+
+.optionBlock p {
+  margin: 0 0 3px;
+  color: #4b5660;
+  font-size: 5.5px;
+  line-height: 1;
+}
+
+.swatchRow {
+  display: flex;
+  gap: 3px;
+}
+
+.swatchRow span {
+  width: 12px;
+  height: 12px;
+  border: 1px solid #d2d9e0;
+  border-radius: 3px;
+  background: #f2f2eb;
+}
+
+.swatchActive {
+  border-color: #515a63 !important;
+  box-shadow: inset 0 0 0 1px #515a63;
+}
+
+.choiceRow {
+  display: flex;
+  gap: 3px;
+}
+
+.choiceRow button {
+  border: 1px solid #d4dbe2;
+  border-radius: 3px;
+  min-height: 14px;
+  padding: 1px 4px;
+  background: #fafbfc;
+  color: #9ca3aa;
+  font-size: 5.2px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.choiceActive {
+  border-color: #454e57 !important;
+  background: #fff !important;
+  color: #1e2933 !important;
+}
+
+.footer {
+  min-height: 88px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+}
+
+.secondary {
+  border: 0;
+  background: transparent;
+  color: #3f4b55;
+  min-height: 40px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.secondary:hover {
+  background: #f3f6f8;
+}
+
+.primary {
+  text-decoration: none;
+  border-radius: 14px;
+  min-height: 40px;
+  min-width: 102px;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0096ed;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  transition: background 140ms ease;
+}
+
+.primary:hover {
+  background: #0089d7;
+}
+
+@media (max-width: 768px) {
+  .backdrop {
+    padding: 14px;
+  }
+
+  .header {
+    min-height: auto;
+    padding: 16px 16px 14px;
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .body {
+    padding: 0 16px;
+  }
+
+  .illustration {
+    height: 208px;
+  }
+
+  .artCard {
+    left: 14px;
+    top: 34px;
+    width: 86px;
+    height: 118px;
+  }
+
+  .artCardInner {
+    transform: rotate(-5deg);
+  }
+
+  .artCardInner strong {
+    font-size: 12px;
+  }
+
+  .arrow {
+    left: 107px;
+    top: 93px;
+    width: 42px;
+  }
+
+  .arrowStem {
+    width: 32px;
+  }
+
+  .monitor {
+    left: 122px;
+    top: 30px;
+    width: calc(100% - 132px);
+    height: 176px;
+  }
+
+  .monitorTop {
+    height: 18px;
+  }
+
+  .monitorTop::before {
+    left: 7px;
+    top: 6px;
+    transform: scale(0.84);
+    transform-origin: left top;
+  }
+
+  .monitorBody {
+    height: calc(100% - 18px);
+    grid-template-columns: 68% 32%;
+    grid-template-rows: 74% 26%;
+  }
+
+  .monitorViewport {
+    padding: 5px;
+  }
+
+  .productContent {
+    margin-top: 4px;
+    gap: 4px;
+    grid-template-columns: 54% 46%;
+  }
+
+  .galleryMain {
+    min-height: 88px;
+  }
+
+  .shirtArt {
+    width: 52px;
+    height: 66px;
+    border-radius: 24px 24px 14px 14px;
+    font-size: 5px;
+    padding-top: 20px;
+  }
+
+  .galleryThumbs span {
+    width: 12px;
+    height: 12px;
+  }
+
+  .rating {
+    font-size: 4px;
+  }
+
+  .productTitle {
+    margin-top: 2px;
+    font-size: 7px;
+  }
+
+  .priceLine {
+    margin-top: 3px;
+    gap: 3px;
+    font-size: 4px;
+  }
+
+  .priceLine strong {
+    font-size: 6px;
+  }
+
+  .priceLine em {
+    font-size: 3.5px;
+    padding: 1px 2px;
+  }
+
+  .optionBlock {
+    margin-top: 4px;
+  }
+
+  .optionBlock p {
+    font-size: 5px;
+    margin-bottom: 2px;
+  }
+
+  .swatchRow span {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+  }
+
+  .choiceRow {
+    gap: 2px;
+  }
+
+  .choiceRow button {
+    min-height: 10px;
+    padding: 1px 2px;
+    font-size: 4.5px;
+    border-radius: 2px;
+  }
+
+  .footer {
+    min-height: auto;
+    gap: 8px;
+    padding: 14px 16px 16px;
+  }
+
+  .secondary {
+    padding: 10px 12px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+
+  .primary {
+    min-height: 40px;
+    min-width: 102px;
+    padding: 10px 14px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+}
