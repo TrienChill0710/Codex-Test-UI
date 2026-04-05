@@ -491,25 +491,29 @@
 }
 
 .previewCards {
-  margin-top: 12.26px;
+  margin-top: 15.33px;
   display: grid;
   grid-template-columns: repeat(4, 73.59px);
-  gap: 9.2px;
+  gap: 15.33px;
   width: fit-content;
 }
 
 .previewCards span {
   width: 73.59px;
   height: 73.59px;
-  border: 1px solid #e3e7e8;
+  border: 1.533px solid #e3e7e8;
   border-radius: 6.13px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15.331px;
+  aspect-ratio: 1 / 1;
   color: #3f4b54;
   font-family: "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
   font-size: 22px;
   line-height: 26.25px;
   font-weight: 600;
+  box-sizing: border-box;
 }
 
 .monitorFade {
@@ -535,7 +539,7 @@
 .squareRow {
   display: flex;
   align-items: center;
-  gap: 9.2px;
+  gap: 15.33px;
 }
 
 .squareRow span {
@@ -543,6 +547,7 @@
   height: 73.59px;
   border-radius: 6.13px;
   background: #f7f8f8;
+  box-sizing: border-box;
 }
 
 @media (max-width: 1280px) {

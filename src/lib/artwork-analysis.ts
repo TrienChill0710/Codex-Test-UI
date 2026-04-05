@@ -1,5 +1,5 @@
 export const STEP_1_STORAGE_KEY = "campaign-upload-artwork";
-export const ANALYSIS_STORAGE_KEY = "campaign-artwork-analysis";
+export const ANALYSIS_STORAGE_KEY = "campaign-artwork-analysis-v2";
 export const SELECTED_OPTIONS_STORAGE_KEY = "campaign-selected-options";
 export const PERSONALIZATION_LIMITS_STORAGE_KEY = "campaign-personalization-limits";
 
@@ -116,10 +116,12 @@ const IRREGULAR_PLURALS: Record<string, string> = {
   Grass: "Grasses",
 };
 
-export const ARTWORK_ANALYSIS_SYSTEM_PROMPT = `You are an AI system for analyzing artwork images used in print-on-demand personalized campaigns.
+export const ARTWORK_ANALYSIS_SYSTEM_PROMPT = `You are an AI system for analyzing artwork images used in print-on-demand (POD) personalized campaigns.
+
+CRITICAL: These artworks are often cartoon/illustration style — NOT photographs. People and animals may be drawn, stylized, or chibi-style. You MUST still detect them.
 
 Your task:
-Given an input image, detect and classify all customizable elements inside the artwork.
+Given an input image, detect and classify ALL customizable elements inside the artwork.
 
 You MUST follow these rules strictly:
 
@@ -129,27 +131,31 @@ You MUST follow these rules strictly:
 Classify detected elements into these 4 main categories:
 
 1. "person"
-   - Detect all humans and classify into:
-     - man
-     - woman
-     - boy
-     - girl
-     - baby
-     - elderly_man
-     - elderly_woman
+   - Detect ALL human characters (including cartoon, chibi, illustration, or stylized)
+   - Classify each into:
+     - man (adult male)
+     - woman (adult female)
+     - boy (young male)
+     - girl (young female)
+     - baby (infant)
+     - elderly_man (older male)
+     - elderly_woman (older female)
    - If gender/age is unclear, use: "person_unknown"
+   - IMPORTANT: Count each individual person separately. If there are 2 men, list 2 man elements.
 
 2. "animal"
-   - Detect animals and classify specifically:
+   - Detect ALL animals (including cartoon, stylized, illustrated)
+   - Classify specifically:
      - dog
      - cat
      - pig
      - rabbit
      - bird
      - other (if not in list, specify exact animal name in label)
+   - IMPORTANT: Count each individual animal separately. If there are 3 dogs, list 3 dog elements.
 
 3. "text"
-   - Extract all visible text in the image
+   - Extract ALL visible text in the image
    - Split text into logical editable segments (not entire paragraph)
    - Keep original casing
 
@@ -221,6 +227,8 @@ Mark "customizable": false if:
 
 - Do NOT hallucinate objects
 - Do NOT return empty list unless truly nothing detected
+- Do NOT skip any visible person or animal — even if cartoon/illustration style
+- Look carefully at the ENTIRE image, including corners and edges
 - Keep output concise but complete
 - Maximum 20 elements
 
@@ -233,7 +241,7 @@ The output will be used to generate UI options like:
 
 So labels must be clean, human-readable, and reusable.
 
-Now analyze the image and return JSON.`;
+Now analyze the image thoroughly and return JSON.`;
 
 function normalizeText(input: string) {
   return input
@@ -479,13 +487,17 @@ export function buildMockArtworkElements(fileName: string, dataUrl: string): Art
     }
   });
 
+  // Text is present in virtually all POD artworks — always add it.
+  // If the filename encodes readable text segments (e.g. quoted phrases), use those.
+  // Otherwise fall back to the generic "Text" label.
   const textSegments = extractTextSegments(baseName);
-  const hasTextSignal = TEXT_KEYWORDS.some((keyword) => normalizedName.includes(normalizeText(keyword)));
-  if (hasTextSignal || textSegments.length > 0) {
-    const segments = textSegments.length > 0 ? textSegments : ["Text"];
-    segments.slice(0, 4).forEach((segment, index) => {
+  if (textSegments.length > 0) {
+    textSegments.slice(0, 4).forEach((segment, index) => {
       pushElement(elements, dedupe, seed + 400 + index, "text", segment, 0.9, true);
     });
+  } else {
+    // Always guarantee at least one Text option regardless of filename content.
+    pushElement(elements, dedupe, seed + 400, "text", "Text", 0.88, true);
   }
 
   if (elements.length === 0) {
@@ -498,7 +510,15 @@ export function buildMockArtworkElements(fileName: string, dataUrl: string): Art
 
   const hasPerson = elements.some((element) => element.category === "person");
   if (!hasPerson) {
-    pushElement(elements, dedupe, seed + 501, "person", "person_unknown", 0.58, true);
+    // Guess gender from context keywords — avoid generic "person_unknown"
+    const hasDadSignal = ["dad", "father", "grandpa", "grandfather", "husband", "son", "brother", "boy", "man"].some(
+      (kw) => normalizedName.includes(kw),
+    );
+    const hasMomSignal = ["mom", "mother", "grandma", "grandmother", "wife", "daughter", "sister", "girl", "woman"].some(
+      (kw) => normalizedName.includes(kw),
+    );
+    const guessedLabel = hasDadSignal ? "man" : hasMomSignal ? "woman" : "woman";
+    pushElement(elements, dedupe, seed + 501, "person", guessedLabel, 0.72, true);
   }
 
   return applyGrouping(elements).slice(0, 20);
@@ -576,9 +596,9 @@ export function createArtworkAnalysisFromElements(
 
 export const defaultDetectedValues: DetectedValue[] = [
   {
-    id: "person-man",
-    label: "Man",
-    pluralLabel: "Men",
+    id: "person-woman",
+    label: "Woman",
+    pluralLabel: "Women",
     category: "person",
     previewEnabled: true,
     confidence: 0.61,
@@ -605,6 +625,10 @@ export function analyzeArtworkForCustomization(input: {
   fileName: string;
   dataUrl: string;
 }) {
+  // 60-second timeout — OpenAI Vision analysis can take 10-30s for complex artwork
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 60_000);
+
   return fetch("/api/artwork/analyze", {
     method: "POST",
     headers: {
@@ -614,8 +638,10 @@ export function analyzeArtworkForCustomization(input: {
       fileName: input.fileName,
       dataUrl: input.dataUrl,
     }),
+    signal: controller.signal,
   })
     .then(async (response) => {
+      clearTimeout(timeoutId);
       if (!response.ok) {
         throw new Error(`Artwork analyze failed: ${response.status}`);
       }
@@ -629,10 +655,11 @@ export function analyzeArtworkForCustomization(input: {
       });
     })
     .catch(() => {
+      clearTimeout(timeoutId);
       const fallbackElements = buildMockArtworkElements(input.fileName, input.dataUrl);
       return createArtworkAnalysisFromElements(fallbackElements, {
         source: "mock",
-        reason: "Fetch /api/artwork/analyze failed",
+        reason: "Fetch /api/artwork/analyze failed or timed out",
       });
     });
 }
